@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magnet Racer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="page">
+        <header class="header">
+            <h1>⚡ MAGNET RACER</h1>
+            <p>BEYOND THE SPEED LIMIT</p>
+        </header>
+
+        <section class="dashboard">
+            <div class="stat">
+                <span>LEVEL</span>
+                <strong id="level">01</strong>
+            </div>
+            <div class="stat">
+                <span>SCORE</span>
+                <strong id="score">0000</strong>
+            </div>
+            <div class="stat">
+                <span>HIGH SCORE</span>
+                <strong id="highScore">0000</strong>
+            </div>
+            <div class="stat">
+                <span>TIME</span>
+                <strong id="timer">00:00</strong>
+            </div>
+        </section>
+
+        <main class="game-panel">
+            <div class="game-title">
+                <h2>NEON RACING ARENA</h2>
+                <span id="status">READY</span>
+            </div>
+
+            <div class="canvas-wrap">
+                <canvas id="gameCanvas" width="800" height="500">
+                    Your browser does not support Canvas.
+                </canvas>
+
+                <div class="overlay" id="overlay">
+                    <div class="overlay-card">
+                        <div class="big-icon" id="overlayIcon">🏎️</div>
+                        <h2 id="overlayTitle">MAGNET RACER</h2>
+                        <p id="overlayMessage">
+                            Enter the neon racing world!
+                        </p>
+                        <button id="mainButton">START GAME</button>
+                        <button id="menuButton" class="secondary hidden">
+                            MAIN MENU
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="pauseButton">Ⅱ PAUSE</button>
+                <button id="restartButton">↻ RESTART</button>
+                <button id="soundButton">🔊 SOUND ON</button>
+            </div>
+
+            <div class="instructions">
+                <p>⌨️ Use ← → or A / D to steer</p>
+                <p>📱 Touch and drag on the track to move</p>
+                <p>⚡ Pass magnetic gates and avoid obstacles</p>
+            </div>
+        </main>
+
+        <footer>
+            MAGNET RACER © 2026 | RACE • SURVIVE • WIN
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
