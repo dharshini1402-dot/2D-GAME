@@ -417,6 +417,14 @@ function update(dt) {
 
     updateHighScore();
 
+    if (state === "playing") {
+        const levelDistance = level === 1 ? distance : distance - FINISH_DISTANCE;
+        const progress = Math.min(100, Math.floor(levelDistance / FINISH_DISTANCE * 100));
+        const progressLabel = "RACING " + progress + "%";
+        if ($("status").textContent !== progressLabel) {
+            $("status").textContent = progressLabel;
+        }
+    }
     $("score").textContent = String(score).padStart(4, "0");
     $("timer").textContent =
         String(Math.floor(elapsed / 60)).padStart(2, "0") +
