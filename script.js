@@ -7,7 +7,12 @@ const $ = id => document.getElementById(id);
 let state = "menu";
 let level = 1;
 let score = 0;
-let highScore = Number(localStorage.getItem("magnetHighScore")) || 0;
+let highScore = 0;
+try {
+    highScore = Number(localStorage.getItem("magnetHighScore")) || 0;
+} catch {
+    // Keep the game playable when browser storage is unavailable.
+}
 let elapsed = 0;
 let distance = 0;
 let soundOn = true;
@@ -75,7 +80,11 @@ function resetGame() {
 function updateHighScore() {
     if (score > highScore) {
         highScore = score;
-        localStorage.setItem("magnetHighScore", highScore);
+        try {
+            localStorage.setItem("magnetHighScore", highScore);
+        } catch {
+            // The current session score still works without storage.
+        }
     }
 
     $("highScore").textContent = String(highScore).padStart(4, "0");
