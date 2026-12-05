@@ -52,6 +52,12 @@ body {
     text-align: center;
     border-radius: 12px;
     box-shadow: 0 0 15px #1d4ed833;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px #38bdf855;
 }
 
 .stat span {
