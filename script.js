@@ -458,6 +458,10 @@ function loop(timestamp) {
 
 // Keyboard input
 document.addEventListener("keydown", e => {
+    if (e.key.toLowerCase() === "r" && !e.repeat && !e.target.closest("button")) {
+        startGame();
+        return;
+    }
     if (e.key === "Enter" && !e.repeat && !e.target.closest("button") && state !== "playing") {
         e.preventDefault();
         if (state === "paused") {
