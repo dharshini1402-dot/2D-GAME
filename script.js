@@ -514,6 +514,11 @@ document.addEventListener("keydown", e => {
         }
         return;
     }
+    if (e.code === "Space" && !e.repeat && !e.target.closest("button")) {
+        e.preventDefault();
+        pauseGame();
+        return;
+    }
     if (["p", "escape"].includes(e.key.toLowerCase()) && !e.repeat) {
         pauseGame();
         return;
