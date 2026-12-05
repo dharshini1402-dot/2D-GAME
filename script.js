@@ -80,12 +80,14 @@ function resetGame() {
     $("score").textContent = "0000";
     $("timer").textContent = "00:00";
     $("level").textContent = "01 / 02";
+    $("highScore").style.color = "";
     updateHighScore();
 }
 
 function updateHighScore() {
     if (score > highScore) {
         highScore = score;
+        $("highScore").style.color = "#facc15";
         try {
             localStorage.setItem("magnetHighScore", highScore);
         } catch {
