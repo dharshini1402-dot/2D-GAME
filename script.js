@@ -137,6 +137,7 @@ function finishGame(won) {
     $("pauseButton").textContent = "Ⅱ PAUSE";
 
     if (won) {
+        playSound(880);
         showOverlay("🏆", "YOU WIN!", "Amazing! Final score: " + score, "PLAY AGAIN");
     } else {
         showOverlay("💥", "GAME OVER", "Final score: " + score, "PLAY AGAIN");
