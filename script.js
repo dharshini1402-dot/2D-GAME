@@ -447,7 +447,7 @@ function loop(timestamp) {
 
 // Keyboard input
 document.addEventListener("keydown", e => {
-    if (e.key.toLowerCase() === "p" && !e.repeat) {
+    if (["p", "escape"].includes(e.key.toLowerCase()) && !e.repeat) {
         pauseGame();
         return;
     }
