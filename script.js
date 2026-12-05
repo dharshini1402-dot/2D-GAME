@@ -113,6 +113,7 @@ function startGame() {
     state = "playing";
     hideOverlay();
     $("status").textContent = "RACING";
+    $("status").style.color = "";
     $("pauseButton").textContent = "Ⅱ PAUSE";
 }
 
@@ -126,6 +127,7 @@ function pauseGame() {
         state = "playing";
         hideOverlay();
         $("status").textContent = "RACING";
+        $("status").style.color = "";
         $("pauseButton").textContent = "Ⅱ PAUSE";
     }
 }
@@ -134,6 +136,7 @@ function finishGame(won) {
     state = won ? "won" : "over";
     updateHighScore();
     $("status").textContent = won ? "COMPLETED" : "GAME OVER";
+    $("status").style.color = won ? "" : "#fb7185";
     $("pauseButton").textContent = "Ⅱ PAUSE";
 
     if (won) {
@@ -149,6 +152,7 @@ function finishGame(won) {
 function goToMenu() {
     state = "menu";
     $("status").textContent = "READY";
+    $("status").style.color = "";
     $("pauseButton").textContent = "Ⅱ PAUSE";
     $("menuButton").classList.add("hidden");
     showOverlay("🏎️", "MAGNET RACER", "Enter the neon racing world!", "START GAME");
