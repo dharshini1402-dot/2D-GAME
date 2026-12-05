@@ -36,6 +36,7 @@ let pointerX = null;
 
 $("highScore").textContent = String(highScore).padStart(4, "0");
 $("soundButton").textContent = soundOn ? "🔊 SOUND ON" : "🔇 SOUND OFF";
+$("soundButton").setAttribute("aria-pressed", String(soundOn));
 
 function resetGame() {
     level = 1;
@@ -604,6 +605,7 @@ $("menuButton").addEventListener("click", () => {
 $("soundButton").addEventListener("click", () => {
     soundOn = !soundOn;
     $("soundButton").textContent = soundOn ? "🔊 SOUND ON" : "🔇 SOUND OFF";
+    $("soundButton").setAttribute("aria-pressed", String(soundOn));
     try {
         localStorage.setItem("magnetSound", soundOn ? "on" : "off");
     } catch {
