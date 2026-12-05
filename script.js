@@ -334,6 +334,26 @@ function drawParticles() {
     ctx.globalAlpha = 1;
 }
 
+function drawSpeedTrail() {
+    if (!car || state !== "playing") return;
+
+    ctx.save();
+    ctx.globalAlpha = 0.55 + Math.sin(animationTime * 0.5) * 0.15;
+    ctx.strokeStyle = "#38bdf8";
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = "#38bdf8";
+    ctx.lineWidth = 3;
+
+    [10, 30].forEach(offset => {
+        ctx.beginPath();
+        ctx.moveTo(car.x + offset, car.y + car.height + 5);
+        ctx.lineTo(car.x + offset, Math.min(500, car.y + car.height + 30));
+        ctx.stroke();
+    });
+
+    ctx.restore();
+}
+
 function addParticles(x, y, color) {
     for (let i = 0; i < 12; i++) {
         particles.push({
@@ -453,6 +473,7 @@ function draw() {
     gates.forEach(drawGate);
     drawObstacles();
     drawParticles();
+    drawSpeedTrail();
 
     if (car) drawCar();
 
