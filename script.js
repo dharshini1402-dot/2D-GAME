@@ -16,6 +16,11 @@ try {
 let elapsed = 0;
 let distance = 0;
 let soundOn = true;
+try {
+    soundOn = localStorage.getItem("magnetSound") !== "off";
+} catch {
+    // Sound remains enabled if browser storage is unavailable.
+}
 let lastFrame = 0;
 let animationTime = 0;
 let audio = null;
@@ -30,6 +35,7 @@ let keys = {};
 let pointerX = null;
 
 $("highScore").textContent = String(highScore).padStart(4, "0");
+$("soundButton").textContent = soundOn ? "🔊 SOUND ON" : "🔇 SOUND OFF";
 
 function resetGame() {
     level = 1;
@@ -560,6 +566,11 @@ $("menuButton").addEventListener("click", () => {
 $("soundButton").addEventListener("click", () => {
     soundOn = !soundOn;
     $("soundButton").textContent = soundOn ? "🔊 SOUND ON" : "🔇 SOUND OFF";
+    try {
+        localStorage.setItem("magnetSound", soundOn ? "on" : "off");
+    } catch {
+        // The sound toggle still works for this session.
+    }
 });
 
 // Initial screen
