@@ -79,7 +79,7 @@ function resetGame() {
 
     $("score").textContent = "0000";
     $("timer").textContent = "00:00";
-    $("level").textContent = "01";
+    $("level").textContent = "01 / 02";
     updateHighScore();
 }
 
@@ -156,7 +156,7 @@ function goToMenu() {
 
 function nextLevel() {
     level = 2;
-    $("level").textContent = "02";
+    $("level").textContent = "02 / 02";
 
     obstacles = [];
     gates = [];
