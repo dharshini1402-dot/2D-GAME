@@ -121,6 +121,7 @@ function pauseGame() {
     if (state === "playing") {
         state = "paused";
         $("status").textContent = "PAUSED";
+        $("status").style.color = "#facc15";
         $("pauseButton").textContent = "▶ RESUME";
         showOverlay("⏸️", "GAME PAUSED", "Take a break. Your progress is safe.", "RESUME");
     } else if (state === "paused") {
