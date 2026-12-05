@@ -472,6 +472,14 @@ document.addEventListener("keyup", e => {
     keys[e.key] = false;
 });
 
+window.addEventListener("blur", () => {
+    if (state === "playing") {
+        keys = {};
+        pointerX = null;
+        pauseGame();
+    }
+});
+
 document.addEventListener("visibilitychange", () => {
     if (document.hidden && state === "playing") {
         keys = {};
