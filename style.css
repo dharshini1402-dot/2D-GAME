@@ -113,6 +113,11 @@ canvas {
     touch-action: none;
 }
 
+canvas:focus-visible {
+    outline: 3px solid #facc15;
+    outline-offset: -4px;
+}
+
 .overlay {
     position: absolute;
     inset: 0;
