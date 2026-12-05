@@ -447,6 +447,10 @@ function loop(timestamp) {
 
 // Keyboard input
 document.addEventListener("keydown", e => {
+    if (e.key.toLowerCase() === "p" && !e.repeat) {
+        pauseGame();
+        return;
+    }
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(e.key)) {
         e.preventDefault();
     }
