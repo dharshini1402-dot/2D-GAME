@@ -32,6 +32,8 @@ function resetGame() {
     elapsed = 0;
     distance = 0;
     animationTime = 0;
+    keys = {};
+    pointerX = null;
     car = {
         x: 380,
         y: 395,
