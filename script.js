@@ -490,6 +490,10 @@ document.addEventListener("keydown", e => {
         pauseGame();
         return;
     }
+    if (e.key.toLowerCase() === "m" && !e.repeat && !e.target.closest("button")) {
+        $("soundButton").click();
+        return;
+    }
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(e.key)) {
         e.preventDefault();
     }
