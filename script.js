@@ -461,6 +461,14 @@ document.addEventListener("keyup", e => {
     keys[e.key] = false;
 });
 
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden && state === "playing") {
+        keys = {};
+        pointerX = null;
+        pauseGame();
+    }
+});
+
 // Touch and mouse controls
 function setPointer(e) {
     const rect = canvas.getBoundingClientRect();
